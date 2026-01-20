@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cuidar una Planta es Cuidar el Planeta | Vivero de Donación</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --verde-logo: #76944A; /* El verde de tus letras */
+            --marron-logo: #8E5E3E; /* El marrón de tu círculo */
+            --blanco: #FFFFFF;
+            --gris-fondo: #F9F9F9;
+            --texto: #333333;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        body {
+            background-color: var(--blanco);
+            color: var(--texto);
+            scroll-behavior: smooth;
+        }
+
+        /* --- NAVEGACIÓN --- */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 5%;
+            background: rgba(255,255,255,0.95);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .logo-box {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-img {
+            height: 100px; 
+            width: auto;
+            object-fit: contain;
+            border-radius: 20%;
+        }
+
+        .logo-text {
+            font-weight: 700;
+            color: var(--verde-logo);
+            font-size: 1.2rem;
+            letter-spacing: 1px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--texto);
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+
+        nav a:hover { color: var(--verde-logo); }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(rgba(255,255,255,0.7), rgba(255,255,255,0.7)), 
+                        url('https://images.unsplash.com/photo-1523348837708-15d4a09cfac2?auto=format&fit=crop&q=80&w=1500'); 
+            background-size: cover;
+            background-position: center;
+            padding: 20px;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            color: var(--marron-logo);
+            margin-bottom: 20px;
+            max-width: 800px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--verde-logo);
+            font-weight: 700;
+            margin-bottom: 40px;
+            max-width: 600px;
+        }
+
+        /* --- BOTÓN WHATSAPP --- */
+        .btn-ws {
+            background-color: var(--verde-logo);
+            color: white;
+            padding: 18px 35px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            box-shadow: 0 4px 15px rgba(118, 148, 74, 0.3);
+            transition: 0.3s;
+        }
+
+        .btn-ws:hover {
+            transform: translateY(-3px);
+            background-color: var(--marron-logo);
+        }
+
+        .galeria {
+            padding: 80px 5%;
+            background-color: var(--gris-fondo);
+        }
+
+        .galeria h2 {
+            text-align: center;
+            margin-bottom: 50px;
+            font-size: 2rem;
+            color: var(--marron-logo);
+        }
+
+        .grid-galeria {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .card-info {
+            padding: 20px;
+            text-align: center;
+        }
+
+        .card-info h3 {
+            color: var(--verde-logo);
+            margin-bottom: 10px;
+        }
+
+        /* --- BOTÓN FLOTANTE --- */
+        .ws-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: #25d366;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 30px;
+            box-shadow: 2px 5px 15px rgba(0,0,0,0.2);
+            z-index: 2000;
+        }
+
+        footer {
+            padding: 40px;
+            text-align: center;
+            background: white;
+            color: #999;
+            font-size: 0.8rem;
+        }
+
+        @media (max-width: 600px) {
+            .hero h1 { font-size: 2rem; }
+            nav { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo-box">
+            <img src="logo.jpeg" alt="Cuidar una Planta es Cuidar el Planeta" class="logo-img">
+            <div class="logo-text">CUIDAR UNA PLANTA ES CUIDAR EL PLANETA</div>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#">Inicio</a></li>
+                <li><a href="#galeria">Galería</a></li>
+                <li><a href="https://wa.me/528116294840">Adopta</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>¿Quieres darle un hogar a una planta?</h1>
+        <p>"Adopta una vida, oxigena tu mundo."</p>
+        <a href="https://wa.me/528116294840?text=Hola!%20Me%20interesa%20adoptar%20una%20planta%20de%20Sembrando%20Vida" class="btn-ws">CONTÁCTANOS POR WHATSAPP</a>
+    </section>
+
+    <section id="galeria" class="galeria">
+        <h2>Nuestro Proceso</h2>
+        <div class="grid-galeria">
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?auto=format&fit=crop&q=80&w=800" alt="Extracción">
+                <div class="card-info">
+                    <h3>Extracción / Siembra</h3>
+                    <p>Todo comienza con una semilla o brote y mucha esperanza.</p>
+                </div>
+            </div>
+            <div class="card">
+                <img src="arbolesenbolsas.jpg" alt="Cuidado">
+                <div class="card-info">
+                    <h3>Cuidado</h3>
+                    <p>Las preparamos para que crezcan fuertes.</p>
+                </div>
+            </div>
+            <div class="card">
+                <img src="donacion.jpeg" alt="Donación">
+                <div class="card-info">
+                    <h3>Donación</h3>
+                    <p>¡Listas para irse contigo a su nuevo hogar!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+ <section id="aprendizaje" class="videos-seccion">
+        <h2>Guía de Supervivencia para tu Árbol</h2>
+        <div class="grid-videos">
+            
+            <div class="video-card">
+                <h3>¿Cómo plantar tu arbolito?</h3>
+                <div class="contenedor-video">
+                    <iframe src="https://www.youtube.com/embed/Ye7CqVSjVT4" title="Cómo plantar" allowfullscreen></iframe>
+                </div>
+                <div class="referencia-texto">
+                    <p><strong>Pasos clave para el éxito:</strong></p>
+                    <ul style="text-align: left; font-size: 0.85rem; margin-top: 10px; color: #555;">
+                        <li>Abrir un hoyo proporcional a la planta.</li>
+                        <li>Colocar la planta <strong>sin la bolsa</strong> plástica.</li>
+                        <li>Rellenar espacios vacíos con tierra y compactar con pies o manos.</li>
+                        <li>Plantar de forma vertical y al ras del suelo.</li>
+                        <li>Mantener 3 metros de distancia entre cada árbol.</li>
+                    </ul>
+                    <p style="font-size: 0.7rem; margin-top: 10px;"><em>Fuente: Instituto Nacional de Bosques.</em></p>
+                </div>
+            </div>
+
+            <div class="video-card">
+                <h3>¿Cómo cuidar tu arbolito?</h3>
+                <div class="contenedor-video">
+                    <iframe src="https://www.youtube.com/embed/xvttcXFAXRU" title="Cómo cuidar" allowfullscreen></iframe>
+                </div>
+                <div class="referencia-texto">
+                    <p><strong>Cuidados diarios obligatorios:</strong></p>
+                    <ul style="text-align: left; font-size: 0.85rem; margin-top: 10px; color: #555;">
+                        <li>Usa macetas con agujeros para que el agua drene.</li>
+                        <li>Riega sin empapar; observa la humedad cada día.</li>
+                        <li>Busca un lugar con luz natural, evitando el sol extremo todo el día.</li>
+                        <li>¡Dale amor! Crecen mejor cuando se sienten cuidadas.</li>
+                    </ul>
+                    <p style="font-size: 0.7rem; margin-top: 10px;"><em>Fuente: Planeta Preescolar.</em></p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+<style>
+    .videos-seccion {
+        padding: 60px 5%;
+        background-color: var(--gris-fondo);
+        text-align: center;
+    }
+
+    .videos-seccion h2 {
+        margin-bottom: 40px;
+        color: var(--marron-logo);
+        font-size: 2rem;
+    }
+
+    .grid-videos {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+        gap: 40px; 
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+
+    .video-card {
+        background: white;
+        padding: 20px;
+        border-radius: 15px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        display: flex;
+        flex-direction: column;
+    }
+
+    .video-card h3 {
+        color: var(--verde-logo);
+        margin-bottom: 15px;
+    }
+
+    .contenedor-video {
+        position: relative;
+        padding-bottom: 56.25%; 
+        height: 0;
+        overflow: hidden;
+        border-radius: 10px;
+        margin-bottom: 15px;
+    }
+
+    .contenedor-video iframe {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        border: none;
+    }
+
+    .referencia-texto {
+        margin-top: 10px;
+        padding: 10px;
+        text-align: left;
+    }
+
+    .referencia-texto ul {
+        padding-left: 20px;
+    }
+
+    @media (max-width: 480px) {
+        .grid-videos {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+
+    <footer>
+        <p>Vivero Cuidar una Planta es Cuidar el Planeta - 81 1629 4840<br>Nueva Apolonia, El Mante, Tamaulipas, México</p>
+    </footer>
+
+    <a href="https://wa.me/528116294840" class="ws-float" target="_blank">
+        <svg width="30" height="30" fill="currentColor" viewBox="0 0 16 16">
+            <path d="M13.601 2.326A7.854 7.854 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.933 7.933 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.898 7.898 0 0 0 13.6 2.326zM7.994 14.521a6.573 6.573 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.557 6.557 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592z"/>
+        </svg>
+    </a>
+
+</body>
+</html>
